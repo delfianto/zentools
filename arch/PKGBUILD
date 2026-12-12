@@ -1,22 +1,28 @@
 pkgbase=zentools
 pkgname=('zentools' 'zentools-gui')
 pkgver=0.4.1
-pkgrel=2
+pkgrel=1
 pkgdesc='AMD Ryzen power profiles, telemetry and memory timings'
 arch=('x86_64')
 url='https://github.com/delfianto/zentools'
 license=('MIT')
 groups=('tc')
 depends=('glibc' 'libgcc')
+makedepends=('cargo' 'cmake' 'qt6-base' 'qt6-declarative')
 options=('!strip' '!debug')
-_archive="zentools-v$pkgver-linux-x86_64"
-source=("$url/releases/download/v$pkgver/$_archive.tar.gz")
-sha256sums=('a1993df04fcb1187220d7135cda30752f2dadf71b66cc46f433c304255b1632d')
+source=("$url/releases/download/v$pkgver/$pkgbase-$pkgver.tar.gz")
+sha256sums=('e838c9e4f4bbc4bf3f6fc5f0a4b56acbe6254b321e7623f787f1c9055b740b36')
+
+build() {
+    cd "$srcdir/$pkgbase-$pkgver"
+    unset CFLAGS CXXFLAGS LDFLAGS RUSTFLAGS
+    cargo build --release --locked --workspace
+}
 
 package_zentools() {
-    cd "$srcdir/$_archive"
-    install -Dm0755 zentools "$pkgdir/usr/bin/zentools"
-    install -Dm0755 zentools-helper "$pkgdir/usr/bin/zentools-helper"
+    cd "$srcdir/$pkgbase-$pkgver"
+    install -Dm0755 target/release/zentools "$pkgdir/usr/bin/zentools"
+    install -Dm0755 target/release/zentools-helper "$pkgdir/usr/bin/zentools-helper"
     local alias
     for alias in zen-epp zen-smu zen-mem; do
         ln -s zentools "$pkgdir/usr/bin/$alias"
@@ -28,9 +34,9 @@ package_zentools-gui() {
     pkgdesc='Qt desktop application for ZenTools'
     depends=("zentools=$pkgver-$pkgrel" 'glibc' 'libgcc' 'libstdc++' 'qt6-base>=6.12' 'qt6-declarative>=6.12' 'hicolor-icon-theme')
     optdepends=('polkit: authorize elevated hardware access')
-    cd "$srcdir/$_archive"
-    install -Dm0755 zentools-gui "$pkgdir/usr/bin/zentools-gui"
-    install -Dm0644 zentools.desktop "$pkgdir/usr/share/applications/zentools.desktop"
-    install -Dm0644 zentools.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/zentools.svg"
+    cd "$srcdir/$pkgbase-$pkgver"
+    install -Dm0755 target/release/zentools-gui "$pkgdir/usr/bin/zentools-gui"
+    install -Dm0644 gui/zentools.desktop "$pkgdir/usr/share/applications/zentools.desktop"
+    install -Dm0644 gui/zentools.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/zentools.svg"
     install -Dm0644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

@@ -1,23 +1,27 @@
 pkgbase = zentools
 	pkgdesc = AMD Ryzen power profiles, telemetry and memory timings
 	pkgver = 0.4.1
-	pkgrel = 2
+	pkgrel = 1
 	url = https://github.com/delfianto/zentools
 	arch = x86_64
 	groups = tc
 	license = MIT
+	makedepends = cargo
+	makedepends = cmake
+	makedepends = qt6-base
+	makedepends = qt6-declarative
 	depends = glibc
 	depends = libgcc
 	options = !strip
 	options = !debug
-	source = https://github.com/delfianto/zentools/releases/download/v0.4.1/zentools-v0.4.1-linux-x86_64.tar.gz
-	sha256sums = a1993df04fcb1187220d7135cda30752f2dadf71b66cc46f433c304255b1632d
+	source = https://github.com/delfianto/zentools/releases/download/v0.4.1/zentools-0.4.1.tar.gz
+	sha256sums = e838c9e4f4bbc4bf3f6fc5f0a4b56acbe6254b321e7623f787f1c9055b740b36
 
 pkgname = zentools
 
 pkgname = zentools-gui
 	pkgdesc = Qt desktop application for ZenTools
-	depends = zentools=0.4.1-2
+	depends = zentools=0.4.1-1
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
