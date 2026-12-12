@@ -77,7 +77,7 @@ The `just install` command creates busybox-style symlinks so you can also run:
 ### Prerequisites
 
 - AMD Ryzen CPU (Zen 2 or newer)
-- Rust 1.100.0+ (edition 2024)
+- Rust 1.100.1+ (edition 2024)
 - Linux with root access
 - `amd-pstate` driver in active mode (for EPP)
 - [`ryzen_smu`](https://github.com/amkillam/ryzen_smu) kernel module (for SMU features, optional for basic monitoring)
