@@ -12,8 +12,7 @@ pkgbase = zentools
 	makedepends = qt6-declarative
 	depends = glibc
 	depends = libgcc
-	options = !strip
-	options = !debug
+	options = strip
 	source = https://github.com/delfianto/zentools/releases/download/v0.4.1/zentools-0.4.1.tar.gz
 	sha256sums = 069c44918662fd191dd3160c776458ea180a794dd06a58559b42f1f1a1b22bff
 
