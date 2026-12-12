@@ -16,6 +16,7 @@ sha256sums=('e838c9e4f4bbc4bf3f6fc5f0a4b56acbe6254b321e7623f787f1c9055b740b36')
 build() {
     cd "$srcdir/$pkgbase-$pkgver"
     unset CFLAGS CXXFLAGS LDFLAGS RUSTFLAGS
+    export QMAKE="${QMAKE:-qmake6}"
     cargo build --release --locked --workspace
 }
 
