@@ -11,7 +11,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo' 'cmake' 'qt6-base' 'qt6-declarative')
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/$pkgbase-$pkgver.tar.gz")
-sha256sums=('e838c9e4f4bbc4bf3f6fc5f0a4b56acbe6254b321e7623f787f1c9055b740b36')
+sha256sums=('069c44918662fd191dd3160c776458ea180a794dd06a58559b42f1f1a1b22bff')
 
 build() {
     cd "$srcdir/$pkgbase-$pkgver"
