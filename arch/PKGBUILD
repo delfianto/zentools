@@ -6,6 +6,7 @@ pkgdesc='AMD Ryzen power profiles, telemetry and memory timings'
 arch=('x86_64')
 url='https://github.com/delfianto/zentools'
 license=('MIT')
+groups=('tc')
 depends=('glibc' 'libgcc')
 options=('!strip' '!debug')
 _archive="zentools-v$pkgver-linux-x86_64"
