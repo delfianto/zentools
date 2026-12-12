@@ -47,7 +47,7 @@ install or upgrade the GUI. If pacman asks to remove the previous packages, answ
 To build and install both from the checksum-verified release archive:
 
 ```sh
-git clone --branch arch-v0.4.1-2 https://github.com/delfianto/zentools.git
+git clone --branch v0.4.1 https://github.com/delfianto/zentools.git
 cd zentools/arch
 makepkg -si  # builds and installs both packages
 ```

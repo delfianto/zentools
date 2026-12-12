@@ -10,13 +10,10 @@ pkgbase = zentools
 	depends = libgcc
 	options = !strip
 	options = !debug
-	source = https://github.com/delfianto/zentools/releases/download/arch-v0.4.1-2/zentools-v0.4.1-linux-x86_64.tar.gz
+	source = https://github.com/delfianto/zentools/releases/download/v0.4.1/zentools-v0.4.1-linux-x86_64.tar.gz
 	sha256sums = a1993df04fcb1187220d7135cda30752f2dadf71b66cc46f433c304255b1632d
 
 pkgname = zentools
-	provides = zentools-bin=0.4.1-2
-	conflicts = zentools-bin
-	replaces = zentools-bin
 
 pkgname = zentools-gui
 	pkgdesc = Qt desktop application for ZenTools
@@ -28,6 +25,3 @@ pkgname = zentools-gui
 	depends = qt6-declarative>=6.12
 	depends = hicolor-icon-theme
 	optdepends = polkit: authorize elevated hardware access
-	provides = zentools-gui-bin=0.4.1-2
-	conflicts = zentools-gui-bin
-	replaces = zentools-gui-bin
