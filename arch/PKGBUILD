@@ -1,6 +1,6 @@
 pkgbase=zentools
 pkgname=('zentools' 'zentools-gui')
-pkgver=0.4.1
+pkgver=0.4.1.tc
 pkgrel=2
 pkgdesc='AMD Ryzen power profiles, telemetry and memory timings'
 arch=('x86_64')
