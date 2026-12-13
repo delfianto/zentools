@@ -19,7 +19,7 @@
 #   just format --apply               rustfmt write
 #   just format --check-only          rustfmt check (CI)
 #   just full-gate                    format --check-only + lint + test
-#   just build                        native release + upx
+#   just build                        release + upx
 #   just build --debug                debug cargo build (no upx)
 #   just install / just install --system
 #
@@ -67,10 +67,10 @@ default:
     @just --list
 
 # Build — one recipe, flags select mode:
-#   just build           native-CPU release + upx (default; install depends on this)
+#   just build           release + upx (default; install depends on this)
 #   just build --debug   debug profile, no upx
 # Missing upx on the release path → hard fail.
-# Native is scoped to this recipe only (not a global RUSTFLAGS export).
+# Inherit CPU and linker flags from Cargo so release artifacts can be reused.
 build *flags:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -88,7 +88,7 @@ build *flags:
         cargo build
         exit 0
     fi
-    RUSTFLAGS="-C target-cpu=native" cargo build --release
+    cargo build --release
     if ! command -v upx >/dev/null 2>&1; then
         echo "build: upx not found in PATH" >&2
         exit 1
@@ -103,9 +103,13 @@ build *flags:
         echo "compressed $path"
     done
 
-# Run the primary binary (release) with arguments
+# Build optimized binaries for local testing without LTO or UPX
+fast:
+    cargo build --profile fast
+
+# Run the primary binary with incremental development builds
 run *args:
-    cargo run --release --bin {{primary}} -- {{args}}
+    cargo run --bin {{primary}} -- {{args}}
 
 # Tests — one recipe, flags select the suite:
 #   just test                         safe unit only (test_unit)
@@ -358,7 +362,7 @@ lint-tools: lint-python lint-c
 
 # Build both the normal-user GUI and its headless hardware helper.
 build-gui *args:
-    QMAKE="${QMAKE:-qmake6}" RUSTFLAGS="${RUSTFLAGS:--C link-arg=-fuse-ld=lld}" cargo build -p zentools-gui -p zentools --no-default-features --bin zentools-gui --bin zentools-helper {{args}}
+    QMAKE="${QMAKE:-qmake6}" cargo build -p zentools-gui -p zentools --no-default-features --bin zentools-gui --bin zentools-helper {{args}}
 
 # Launch the GUI; --demo previews without reading or changing hardware.
 run-gui *args: build-gui
@@ -366,8 +370,8 @@ run-gui *args: build-gui
 
 # Check Rust, QML formatting/types, fixture presentation, and UI interactions.
 check-gui: build-gui
-    QMAKE="${QMAKE:-qmake6}" RUSTFLAGS="${RUSTFLAGS:--C link-arg=-fuse-ld=lld}" cargo clippy -p zentools-gui --all-targets -- -D warnings
-    QMAKE="${QMAKE:-qmake6}" RUSTFLAGS="${RUSTFLAGS:--C link-arg=-fuse-ld=lld}" cargo test -p zentools-gui
+    QMAKE="${QMAKE:-qmake6}" cargo clippy -p zentools-gui --all-targets -- -D warnings
+    QMAKE="${QMAKE:-qmake6}" cargo test -p zentools-gui
     bash gui/check-qml.sh
     QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software timeout 25s ./target/debug/zentools-gui --smoke-test
 
