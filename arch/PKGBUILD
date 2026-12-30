@@ -1,6 +1,6 @@
 pkgbase=zentools
 pkgname=('zentools' 'zentools-gui')
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc='AMD Ryzen power profiles, telemetry and memory timings'
 arch=('x86_64')
@@ -9,17 +9,16 @@ license=('MIT')
 groups=('tc')
 depends=('glibc' 'libgcc')
 makedepends=('cargo' 'cmake' 'qt6-base' 'qt6-declarative')
-options=('strip')
+options=('strip' '!debug')
 PKGDEST="$startdir/pkg"
 SRCDEST="$startdir/src"
 BUILDDIR="$startdir/src/build"
 source=("$url/releases/download/v$pkgver/$pkgbase-$pkgver.tar.gz")
-sha256sums=('069c44918662fd191dd3160c776458ea180a794dd06a58559b42f1f1a1b22bff')
+sha256sums=('4dde2f06ae78144b4db1db0dc6c6795faf5ffd96a442c8d838f3173eed8bf75b')
 
 build() {
     mkdir -p "$startdir/pkg"
     cd "$srcdir/$pkgbase-$pkgver"
-    unset CFLAGS CXXFLAGS LDFLAGS RUSTFLAGS
     export QMAKE="${QMAKE:-qmake6}"
     cargo build --release --locked --workspace
 }
